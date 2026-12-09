@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Proyectos | ALVÉRA Arquitectura &amp; Interiorismo</title>
+
+    <meta name="description"
+          content="Explora el portafolio conceptual de ALVÉRA: arquitectura residencial, interiorismo y diseño de espacios comerciales.">
+
+    <meta name="author" content="ALVÉRA">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#292725">
+
+    <!-- Precarga de la imagen principal para optimizar su renderizado -->
+    <link rel="preload"
+          as="image"
+          href="assets/images/hero-proyectos.webp"
+          type="image/webp"
+          fetchpriority="high">
+
+    <link rel="stylesheet" href="CSS/styles.css">
+
+    <script src="js/app.js" defer></script>
+
+</head>
+
+<body class="pagina-proyectos" id="inicio">
+
+    <!-- Enlace de salto al contenido principal -->
+    <a href="#contenido-principal"
+       class="skip-link">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Encabezado y navegación -->
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="index.html"
+               class="logo"
+               aria-label="ALVÉRA Arquitectura &amp; Interiorismo, página de inicio">
+
+                <span class="logo-nombre">
+                    ALVÉRA
+                </span>
+
+                <span class="logo-subtitulo">
+                    Arquitectura &amp; Interiorismo
+                </span>
+
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="menu-principal">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="nav"
+                 id="menu-principal"
+                 aria-label="Navegación principal">
+
+                <ul class="nav-list">
+
+                    <li>
+                        <a href="index.html#inicio"
+                           class="nav-link">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#nosotros"
+                           class="nav-link">
+                            Nosotros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#servicios"
+                           class="nav-link">
+                            Servicios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="proyectos.html"
+                           class="nav-link active"
+                           aria-current="page">
+                            Proyectos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#contacto"
+                           class="nav-link nav-contacto">
+                            Contacto
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main id="contenido-principal" tabindex="-1">
+
+        <!-- Portada de proyectos -->
+        <section class="proyectos-hero"
+                 aria-labelledby="portafolio-titulo">
+
+            <div class="proyectos-hero-background"
+                 aria-hidden="true">
+            </div>
+
+            <div class="proyectos-hero-overlay"
+                 aria-hidden="true">
+            </div>
+
+            <div class="proyectos-hero-container">
+
+                <p class="section-etiqueta">
+                    Nuestro portafolio
+                </p>
+
+                <h1 id="portafolio-titulo">
+                    Ideas que se convierten
+                    <span>en espacios.</span>
+                </h1>
+
+                <p class="proyectos-hero-descripcion">
+                    Explora nuestra visión del diseño
+                    a través de una colección de
+                    proyectos conceptuales.
+                </p>
+
+                <a href="#galeria"
+                   class="btn btn-primary">
+
+                    Explorar portafolio
+
+                    <span aria-hidden="true">
+                        &darr;
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Galería de proyectos -->
+        <section class="galeria"
+                 id="galeria"
+                 aria-labelledby="galeria-titulo"
+                 tabindex="-1">
+
+            <div class="galeria-container">
+
+                <!-- Ruta de navegación -->
+                <nav class="breadcrumb"
+                     aria-label="Ruta de navegación">
+
+                    <ol>
+
+                        <li>
+                            <a href="index.html">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li aria-current="page">
+                            Proyectos
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+                <!-- Encabezado de la galería -->
+                <div class="section-header">
+
+                    <p class="section-etiqueta">
+                        Colección ALVÉRA
+                    </p>
+
+                    <h2 class="section-titulo"
+                        id="galeria-titulo">
+
+                        Explora nuestros
+                        <span>proyectos.</span>
+
+                    </h2>
+
+                    <p class="section-descripcion">
+                        Diferentes espacios,
+                        una misma filosofía:
+                        diseñar con propósito.
+                    </p>
+
+                </div>
+
+                <!-- Controles de filtrado por categoría -->
+                <div class="proyectos-filtros"
+                     role="group"
+                     aria-label="Filtrar proyectos">
+
+                    <button
+                        type="button"
+                        class="filtro-btn active"
+                        data-filter="todos"
+                        aria-pressed="true"
+                        disabled>
+                        Todos
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filtro-btn"
+                        data-filter="arquitectura"
+                        aria-pressed="false"
+                        disabled>
+                        Arquitectura
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filtro-btn"
+                        data-filter="interiorismo"
+                        aria-pressed="false"
+                        disabled>
+                        Interiorismo
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filtro-btn"
+                        data-filter="comercial"
+                        aria-pressed="false"
+                        disabled>
+                        Comercial
+                    </button>
+
+                </div>
+
+                <!-- Contador accesible de proyectos visibles -->
+                <p class="proyectos-contador"
+                   id="proyectos-contador"
+                   role="status">
+
+                    Mostrando 6 proyectos
+
+                </p>
+
+                <!-- Tarjetas de proyectos -->
+                <div class="galeria-grid"
+                     id="galeria-grid">
+
+                    <!-- Proyecto: Casa Aurea -->
+                    <article
+                        class="proyecto-card"
+                        id="casa-aurea"
+                        data-category="arquitectura"
+                        tabindex="-1">
+
+                        <figure class="proyecto-imagen">
+
+                            <img
+                                src="assets/images/proyecto-casa-aurea.webp"
+                                alt="Residencia contemporánea con piedra natural, ventanales y vegetación"
+                                width="1200"
+                                height="900"
+                                loading="lazy"
+                                decoding="async">
+
+                        </figure>
+
+                        <div class="proyecto-content">
+
+                            <p class="proyecto-categoria">
+                                01 — Arquitectura residencial
+                            </p>
+
+                            <h3 class="proyecto-nombre">
+                                Casa Aurea
+                            </h3>
+
+                            <p class="proyecto-descripcion">
+                                Un diálogo entre arquitectura,
+                                naturaleza y luz, concebido
+                                para integrar los espacios
+                                interiores con su entorno.
+                            </p>
+
+                            <span class="proyecto-estado">
+                                Proyecto conceptual
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Proyecto: Esencia Interior -->
+                    <article
+                        class="proyecto-card"
+                        id="esencia-interior"
+                        data-category="interiorismo"
+                        tabindex="-1">
+
+                        <figure class="proyecto-imagen">
+
+                            <img
+                                src="assets/images/proyecto-esencia-interior.webp"
+                                alt="Sala minimalista con madera natural, mobiliario contemporáneo y tonos cálidos"
+                                width="1200"
+                                height="900"
+                                loading="lazy"
+                                decoding="async">
+
+                        </figure>
+
+                        <div class="proyecto-content">
+
+                            <p class="proyecto-categoria">
+                                02 — Interiorismo residencial
+                            </p>
+
+                            <h3 class="proyecto-nombre">
+                                Esencia Interior
+                            </h3>
+
+                            <p class="proyecto-descripcion">
+                                La elegancia de lo esencial
+                                en cada detalle, mediante
+                                materiales naturales, texturas
+                                y una iluminación equilibrada.
+                            </p>
+
+                            <span class="proyecto-estado">
+                                Proyecto conceptual
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Proyecto: Casa Horizonte -->
+                    <article
+                        class="proyecto-card"
+                        id="casa-horizonte"
+                        data-category="arquitectura"
+                        tabindex="-1">
+
+                        <figure class="proyecto-imagen">
+
+                            <img
+                                src="assets/images/proyecto-casa-horizonte.webp"
+                                alt="Residencia contemporánea integrada en un paisaje natural"
+                                width="1200"
+                                height="900"
+                                loading="lazy"
+                                decoding="async">
+
+                        </figure>
+
+                        <div class="proyecto-content">
+
+                            <p class="proyecto-categoria">
+                                03 — Arquitectura residencial
+                            </p>
+
+                            <h3 class="proyecto-nombre">
+                                Casa Horizonte
+                            </h3>
+
+                            <p class="proyecto-descripcion">
+                                Una propuesta arquitectónica
+                                que aprovecha las vistas,
+                                la iluminación natural y
+                                la relación con el paisaje.
+                            </p>
+
+                            <span class="proyecto-estado">
+                                Proyecto conceptual
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Proyecto: Refugio Sereno -->
+                    <article
+                        class="proyecto-card"
+                        id="refugio-sereno"
+                        data-category="interiorismo"
+                        tabindex="-1">
+
+                        <figure class="proyecto-imagen">
+
+                            <img
+                                src="assets/images/proyecto-refugio-sereno.webp"
+                                alt="Dormitorio minimalista con textiles naturales y tonos neutros"
+                                width="1200"
+                                height="900"
+                                loading="lazy"
+                                decoding="async">
+
+                        </figure>
+
+                        <div class="proyecto-content">
+
+                            <p class="proyecto-categoria">
+                                04 — Interiorismo residencial
+                            </p>
+
+                            <h3 class="proyecto-nombre">
+                                Refugio Sereno
+                            </h3>
+
+                            <p class="proyecto-descripcion">
+                                Un espacio diseñado para
+                                el descanso, donde las
+                                texturas suaves y los tonos
+                                neutros transmiten calma.
+                            </p>
+
+                            <span class="proyecto-estado">
+                                Proyecto conceptual
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Proyecto: Atelier Terra -->
+                    <article
+                        class="proyecto-card"
+                        id="atelier-terra"
+                        data-category="comercial"
+                        tabindex="-1">
+
+                        <figure class="proyecto-imagen">
+
+                            <img
+                                src="assets/images/proyecto-atelier-terra.webp"
+                                alt="Boutique contemporánea con piedra natural, madera e iluminación cálida"
+                                width="1200"
+                                height="900"
+                                loading="lazy"
+                                decoding="async">
+
+                        </figure>
+
+                        <div class="proyecto-content">
+
+                            <p class="proyecto-categoria">
+                                05 — Diseño comercial
+                            </p>
+
+                            <h3 class="proyecto-nombre">
+                                Atelier Terra
+                            </h3>
+
+                            <p class="proyecto-descripcion">
+                                Una experiencia comercial
+                                que integra identidad de
+                                marca, materiales naturales
+                                y una distribución funcional.
+                            </p>
+
+                            <span class="proyecto-estado">
+                                Proyecto conceptual
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Proyecto: Nexo Studio -->
+                    <article
+                        class="proyecto-card"
+                        id="nexo-studio"
+                        data-category="comercial"
+                        tabindex="-1">
+
+                        <figure class="proyecto-imagen">
+
+                            <img
+                                src="assets/images/proyecto-nexo-studio.webp"
+                                alt="Oficina contemporánea con espacios abiertos, madera y luz natural"
+                                width="1200"
+                                height="900"
+                                loading="lazy"
+                                decoding="async">
+
+                        </figure>
+
+                        <div class="proyecto-content">
+
+                            <p class="proyecto-categoria">
+                                06 — Diseño corporativo
+                            </p>
+
+                            <h3 class="proyecto-nombre">
+                                Nexo Studio
+                            </h3>
+
+                            <p class="proyecto-descripcion">
+                                Un entorno de trabajo
+                                concebido para favorecer
+                                la colaboración, el bienestar
+                                y la productividad.
+                            </p>
+
+                            <span class="proyecto-estado">
+                                Proyecto conceptual
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Llamada a la acción -->
+        <section class="portafolio-cta"
+                 aria-labelledby="portafolio-cta-titulo">
+
+            <div class="portafolio-cta-container">
+
+                <p class="section-etiqueta">
+                    Hagamos realidad tus ideas
+                </p>
+
+                <h2 id="portafolio-cta-titulo">
+                    Imaginemos tu próximo espacio.
+                </h2>
+
+                <p>
+                    Cada proyecto comienza con una
+                    visión. Exploremos juntos
+                    nuevas posibilidades.
+                </p>
+
+                <a href="index.html#contacto"
+                   class="btn btn-primary">
+
+                    Iniciar un proyecto
+
+                    <span aria-hidden="true">
+                        &rarr;
+                    </span>
+
+                </a>
+
+                <a href="index.html"
+                   class="btn btn-outline">
+
+                    Regresar al inicio
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+    <!-- Pie de página -->
+    <footer class="footer" id="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-grid">
+
+                <!-- Identidad corporativa -->
+                <div class="footer-marca">
+
+                    <a href="index.html"
+                       class="footer-logo"
+                       aria-label="ALVÉRA Arquitectura &amp; Interiorismo, página de inicio">
+
+                        <span class="logo-nombre">
+                            ALVÉRA
+                        </span>
+
+                        <span class="logo-subtitulo">
+                            Arquitectura &amp; Interiorismo
+                        </span>
+
+                    </a>
+
+                    <p class="footer-eslogan">
+                        Arquitectura que se vive.
+                        Interiores que permanecen.
+                    </p>
+
+                    <p class="footer-descripcion">
+                        Diseñamos espacios que
+                        transforman la manera
+                        de habitar.
+                    </p>
+
+                </div>
+
+                <!-- Navegación secundaria -->
+                <div class="footer-columna">
+
+                    <h2 class="footer-titulo">
+                        Explorar
+                    </h2>
+
+                    <nav class="footer-nav"
+                         aria-label="Navegación secundaria">
+
+                        <ul class="footer-lista">
+
+                            <li>
+                                <a href="index.html#inicio">
+                                    Inicio
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="index.html#nosotros">
+                                    Nosotros
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="index.html#servicios">
+                                    Servicios
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="proyectos.html"
+                                   aria-current="page">
+                                    Proyectos
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="index.html#contacto">
+                                    Contacto
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+                <!-- Especialidades -->
+                <div class="footer-columna">
+
+                    <h2 class="footer-titulo">
+                        Especialidades
+                    </h2>
+
+                    <ul class="footer-lista">
+
+                        <li>
+                            <a href="index.html#servicios">
+                                Arquitectura
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#servicios">
+                                Interiorismo
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#servicios">
+                                Consultoría arquitectónica
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Información de contacto -->
+                <div class="footer-columna footer-contacto">
+
+                    <h2 class="footer-titulo">
+                        Hablemos
+                    </h2>
+
+                    <p class="footer-cta-texto">
+                        Tu próximo proyecto
+                        comienza aquí.
+                    </p>
+
+                    <a href="index.html#contacto"
+                       class="btn btn-outline footer-btn">
+
+                        Iniciar un proyecto
+
+                        <span aria-hidden="true">
+                            &#8599;
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Información legal y derechos de autor -->
+            <div class="footer-bottom">
+
+                <div class="footer-legal">
+
+                    <p class="footer-copyright">
+
+                        &copy;
+                        <span id="footer-year">2026</span>
+                        ALVÉRA.
+                        Todos los derechos reservados.
+
+                    </p>
+
+                    <p class="footer-aviso">
+                        Proyecto ficticio desarrollado
+                        con fines de portafolio web.
+                    </p>
+
+                </div>
+
+                <p class="footer-firma">
+                    Diseño &middot; Identidad
+                    &middot; Arquitectura
+                </p>
+
+                <a href="#inicio"
+                   class="back-to-top"
+                   id="back-to-top"
+                   aria-label="Regresar al inicio de la página">
+
+                    <span aria-hidden="true">
+                        &uarr;
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
