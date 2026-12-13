@@ -1,0 +1,36 @@
+# ALVÉRA — Arquitectura e Interiorismo
+
+## Descripción del proyecto
+
+ALVÉRA es un proyecto de desarrollo web orientado a la presentación de servicios de arquitectura e interiorismo, con un enfoque en la elegancia, la funcionalidad y el diseño contemporáneo.
+
+## Objetivos
+
+- Desarrollar un sitio web profesional.
+- Presentar proyectos de arquitectura e interiorismo.
+- Construir una experiencia de navegación intuitiva.
+- Implementar buenas prácticas de desarrollo web.
+- Gestionar el código mediante Git y GitHub.
+
+## Tecnologías utilizadas
+
+- HTML5
+- Git
+- GitHub
+
+## Estructura del proyecto
+
+- index.html: Página principal.
+- proyectos.html: Página de proyectos.
+- README.md: Documentación del repositorio.
+
+## Estado del proyecto
+
+Actualmente en desarrollo.
+
+## Autor
+
+Martín Rivera — Desarrollador web.
+
+---
+ALVÉRA | Arquitectura e Interiorismo
