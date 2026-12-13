@@ -31,7 +31,7 @@ ALVÉRA es un proyecto de desarrollo web orientado a la presentación de servici
 
 ## Estado del proyecto
 
-Actualmente en desarrollo.
+Proyecto desarrollado y listo para su publicación en GitHub Pages.
 
 ## Autor
 
