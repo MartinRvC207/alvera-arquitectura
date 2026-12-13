@@ -31,7 +31,12 @@ ALVÉRA es un proyecto de desarrollo web orientado a la presentación de servici
 
 ## Estado del proyecto
 
-Proyecto desarrollado y listo para su publicación en GitHub Pages.
+✅ Proyecto finalizado y publicado en GitHub Pages.
+
+ALVÉRA — Arquitectura e Interiorismo se encuentra disponible públicamente como parte de mi portafolio profesional de desarrollo web.
+
+🌐 Visitar sitio web:
+https://martinrvc207.github.io/alvera-arquitectura/
 
 ## Autor
 
