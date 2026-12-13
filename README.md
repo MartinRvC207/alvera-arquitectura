@@ -15,14 +15,19 @@ ALVÉRA es un proyecto de desarrollo web orientado a la presentación de servici
 ## Tecnologías utilizadas
 
 - HTML5
+- CSS3
+- JavaScript
 - Git
 - GitHub
 
 ## Estructura del proyecto
 
-- index.html: Página principal.
-- proyectos.html: Página de proyectos.
-- README.md: Documentación del repositorio.
+- `index.html`: Página principal.
+- `proyectos.html`: Página de proyectos.
+- `CSS/styles.css`: Estilos y diseño visual del sitio web.
+- `js/app.js`: Funcionalidades e interactividad del sitio web.
+- `assets/images/`: Recursos gráficos e imágenes del proyecto.
+- `README.md`: Documentación del repositorio.
 
 ## Estado del proyecto
 
