@@ -1,0 +1,5493 @@
+
+/* ==================================================
+   ALVÉRA | Arquitectura & Interiorismo
+   Hoja de estilos principal
+   ================================================== */
+
+
+/* ==================================================
+   01. IMPORTACIÓN DE TIPOGRAFÍAS
+   ================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap');
+
+
+/* ==================================================
+   02. VARIABLES GLOBALES
+   ================================================== */
+
+:root {
+
+    /* Paleta cromática principal */
+
+    --color-marfil: #F4F0E9;
+    --color-grafito: #292725;
+    --color-cobre: #B78867;
+    --color-arena: #D8C7B4;
+
+
+    /* Paleta complementaria */
+
+    --color-blanco: #FFFCF8;
+    --color-grafito-profundo: #1C1B19;
+    --color-gris: #6B655F;
+    --color-cobre-oscuro: #8A5D40;
+    --color-borde: #DED6CC;
+
+
+    /* Colores funcionales */
+
+    --color-fondo: var(--color-marfil);
+    --color-texto: var(--color-grafito);
+    --color-texto-secundario: var(--color-gris);
+    --color-acento: var(--color-cobre-oscuro);
+
+    --color-exito: #326747;
+    --color-error: #A83232;
+
+
+    /* Familias tipográficas */
+
+    --font-titulos: 'Cormorant Garamond', Georgia, serif;
+
+    --font-textos: 'Montserrat', Arial, sans-serif;
+
+
+    /* Tamaños tipográficos */
+
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 1rem;
+    --font-md: 1.125rem;
+
+    --font-h1: clamp(3rem, 6vw, 5.5rem);
+    --font-h2: clamp(2.25rem, 4.5vw, 4rem);
+    --font-h3: clamp(1.5rem, 2.5vw, 2rem);
+
+
+    /* Pesos tipográficos */
+
+    --peso-regular: 400;
+    --peso-medium: 500;
+    --peso-semibold: 600;
+    --peso-bold: 700;
+
+
+    /* Alturas de línea */
+
+    --linea-titulo: 1.1;
+    --linea-texto: 1.8;
+
+
+    /* Sistema de espaciado */
+
+    --espacio-1: 0.25rem;
+    --espacio-2: 0.5rem;
+    --espacio-3: 0.75rem;
+    --espacio-4: 1rem;
+    --espacio-5: 1.5rem;
+    --espacio-6: 2rem;
+    --espacio-7: 3rem;
+    --espacio-8: 4rem;
+    --espacio-9: 6rem;
+    --espacio-10: 8rem;
+
+
+    /* Dimensiones generales */
+
+    --ancho-maximo: 1280px;
+
+    --padding-lateral: clamp(
+        1.25rem,
+        5vw,
+        4rem
+    );
+
+    --padding-seccion: clamp(
+        4rem,
+        8vw,
+        8rem
+    );
+
+
+    /* Bordes y sombras */
+
+    --borde-fino: 1px solid var(--color-borde);
+
+    --sombra-suave:
+        0 8px 24px rgba(41, 39, 37, 0.08);
+
+    --sombra-media:
+        0 12px 32px rgba(41, 39, 37, 0.12);
+
+
+    /* Transiciones */
+
+    --transicion-rapida: 200ms ease;
+    --transicion-normal: 300ms ease;
+    --transicion-tarjeta: 350ms ease;
+    --transicion-imagen: 500ms ease;
+    --transicion-seccion: 600ms ease;
+
+
+    /* Capas visuales */
+
+    --z-base: 1;
+    --z-overlay: 10;
+    --z-header: 100;
+    --z-menu: 200;
+    --z-modal: 300;
+
+}
+
+
+/* ==================================================
+   03. RESET CSS
+   ================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   04. ESTILOS GLOBALES
+   ================================================== */
+
+body {
+    font-family: var(--font-textos);
+    font-size: var(--font-base);
+    font-weight: var(--peso-regular);
+    line-height: var(--linea-texto);
+
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-titulos);
+    font-weight: var(--peso-semibold);
+    line-height: var(--linea-titulo);
+}
+
+h1 {
+    font-size: var(--font-h1);
+}
+
+h2 {
+    font-size: var(--font-h2);
+}
+
+h3 {
+    font-size: var(--font-h3);
+}
+
+p {
+    line-height: var(--linea-texto);
+}
+
+button {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+::selection {
+    background-color: var(--color-grafito);
+    color: var(--color-marfil);
+}
+
+
+/* ==================================================
+   05. CONTENEDORES REUTILIZABLES
+   ================================================== */
+
+.header-container,
+.hero-container,
+.nosotros-container,
+.servicios-container,
+.proyectos-container,
+.contacto-container,
+.footer-container,
+.proyectos-hero-container,
+.galeria-container,
+.portafolio-cta-container {
+
+    width: 100%;
+    max-width: var(--ancho-maximo);
+
+    margin-inline: auto;
+    padding-inline: var(--padding-lateral);
+
+}
+
+
+/* ==================================================
+   06. ENCABEZADOS DE SECCIÓN
+   ================================================== */
+
+.section-header {
+    max-width: 760px;
+    margin-inline: auto;
+    margin-bottom: var(--espacio-7);
+    text-align: center;
+}
+
+.section-etiqueta {
+    margin-bottom: var(--espacio-4);
+
+    font-family: var(--font-textos);
+    font-size: var(--font-xs);
+    font-weight: var(--peso-semibold);
+
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    color: var(--color-acento);
+}
+
+.section-titulo {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-h2);
+    font-weight: var(--peso-medium);
+}
+
+.section-titulo span {
+    color: var(--color-acento);
+    font-style: italic;
+}
+
+.section-descripcion {
+    max-width: 640px;
+    margin-inline: auto;
+
+    font-size: var(--font-base);
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   07. SISTEMA GLOBAL DE BOTONES
+   ================================================== */
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-3);
+
+    min-height: 48px;
+
+    padding:
+        var(--espacio-4)
+        var(--espacio-6);
+
+    border: 1px solid transparent;
+    border-radius: 0;
+
+    font-family: var(--font-textos);
+    font-size: var(--font-sm);
+    font-weight: var(--peso-semibold);
+    line-height: 1.5;
+
+    text-align: center;
+
+    transition:
+        background-color var(--transicion-normal),
+        color var(--transicion-normal),
+        border-color var(--transicion-normal),
+        transform var(--transicion-normal);
+}
+
+
+/* Botón principal */
+
+.btn-primary {
+    background-color: var(--color-grafito);
+    color: var(--color-marfil);
+    border-color: var(--color-grafito);
+}
+
+
+/* Botón secundario */
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-grafito);
+    border-color: var(--color-grafito);
+}
+
+
+/* Estados al pasar el cursor */
+
+@media (hover: hover) {
+
+    .btn-primary:not(:disabled):hover {
+        background-color: var(--color-cobre-oscuro);
+        border-color: var(--color-cobre-oscuro);
+    }
+
+    .btn-outline:not(:disabled):hover {
+        background-color: var(--color-grafito);
+        color: var(--color-marfil);
+    }
+
+}
+
+
+/* Estado activo */
+
+.btn:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+
+/* Estado deshabilitado */
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ==================================================
+   08. ACCESIBILIDAD GLOBAL
+   ================================================== */
+
+:focus-visible {
+    outline: 2px solid var(--color-cobre-oscuro);
+    outline-offset: 4px;
+}
+
+
+/* Enlace de salto al contenido principal */
+
+.skip-link {
+    position: fixed;
+
+    top: 1rem;
+    left: 1rem;
+
+    z-index: calc(var(--z-header) + 1);
+
+    max-width: calc(100% - 2rem);
+
+    padding: 0.875rem 1.25rem;
+
+    background-color: var(--color-grafito-profundo);
+    color: var(--color-marfil);
+
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+
+    transform: translateY(calc(-100% - 2rem));
+}
+
+
+/* Mostrar el enlace cuando recibe el foco */
+
+.skip-link:focus {
+    transform: translateY(0);
+
+    outline: 3px solid var(--color-cobre-oscuro);
+    outline-offset: 4px;
+}
+
+
+/* Indicadores de foco en destinos de navegación */
+
+#contenido-principal:focus-visible,
+main [tabindex="-1"]:focus-visible {
+    outline-offset: -4px;
+}
+
+
+/* ==================================================
+   09. PREFERENCIAS DE MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+
+/* ==================================================
+   10. ENCABEZADO Y NAVEGACIÓN
+   ================================================== */
+
+
+/* Encabezado principal */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+
+    width: 100%;
+
+    background-color: var(--color-marfil);
+    border-bottom: var(--borde-fino);
+}
+
+
+/* Contenedor del encabezado */
+
+.header-container {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--espacio-6);
+
+    min-height: 96px;
+
+    padding-block: var(--espacio-4);
+}
+
+
+/* ==================================================
+   LOGOTIPO CORPORATIVO
+   ================================================== */
+
+.logo {
+    display: inline-flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: var(--espacio-1);
+
+    color: var(--color-grafito);
+}
+
+
+/* Nombre de la marca */
+
+.logo-nombre {
+    font-family: var(--font-titulos);
+
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: var(--peso-semibold);
+
+    line-height: 1;
+
+    letter-spacing: 0.14em;
+}
+
+
+/* Subtítulo corporativo */
+
+.logo-subtitulo {
+    font-family: var(--font-textos);
+
+    font-size: 0.625rem;
+    font-weight: var(--peso-medium);
+
+    line-height: 1.5;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.logo .logo-subtitulo {
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   NAVEGACIÓN PRINCIPAL
+   ================================================== */
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Lista de navegación */
+
+.nav-list {
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(
+        1rem,
+        2.5vw,
+        2.5rem
+    );
+}
+
+
+/* Enlaces principales */
+
+.nav-link {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 44px;
+
+    padding-block: var(--espacio-2);
+
+    font-size: var(--font-sm);
+    font-weight: var(--peso-medium);
+
+    color: var(--color-grafito);
+
+    transition:
+        color var(--transicion-normal);
+}
+
+
+/* Subrayado decorativo */
+
+.nav-link:not(.nav-contacto)::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 4px;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background-color: var(--color-cobre);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* Página activa */
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    color: var(--color-cobre-oscuro);
+}
+
+.nav-link.active::after,
+.nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+
+/* Navegación mediante teclado */
+
+.nav-link:not(.nav-contacto):focus-visible::after {
+    transform: scaleX(1);
+}
+
+
+/* Interacción mediante cursor */
+
+@media (hover: hover) {
+
+    .nav-link:not(.nav-contacto):hover {
+        color: var(--color-cobre-oscuro);
+    }
+
+    .nav-link:not(.nav-contacto):hover::after {
+        transform: scaleX(1);
+    }
+
+}
+
+
+/* ==================================================
+   BOTÓN DE CONTACTO
+   ================================================== */
+
+.nav-contacto {
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding:
+        var(--espacio-3)
+        var(--espacio-5);
+
+    background-color: var(--color-grafito);
+    color: var(--color-marfil);
+
+    border: 1px solid var(--color-grafito);
+
+    transition:
+        background-color var(--transicion-normal),
+        border-color var(--transicion-normal),
+        color var(--transicion-normal);
+}
+
+@media (hover: hover) {
+
+    .nav-contacto:hover {
+        background-color: var(--color-cobre-oscuro);
+        border-color: var(--color-cobre-oscuro);
+        color: var(--color-marfil);
+    }
+
+}
+
+
+/* Estado activo del botón de contacto */
+.nav-contacto.active {
+    background-color: var(--color-cobre-oscuro);
+    border-color: var(--color-cobre-oscuro);
+    color: var(--color-marfil);
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+
+/* ==================================================
+   BOTÓN DEL MENÚ MÓVIL
+   ================================================== */
+
+.menu-toggle {
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    padding: var(--espacio-2);
+
+    background-color: transparent;
+
+    border: 1px solid transparent;
+
+    cursor: pointer;
+}
+
+
+/* Líneas del icono hamburguesa */
+
+.menu-toggle span {
+    display: block;
+
+    width: 26px;
+    height: 2px;
+
+    background-color: var(--color-grafito);
+
+    transition:
+        transform var(--transicion-normal),
+        opacity var(--transicion-normal);
+}
+
+
+/* Transformación del icono a una X */
+
+.menu-toggle[aria-expanded="true"]
+span:nth-child(1) {
+    transform:
+        translateY(7px)
+        rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"]
+span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"]
+span:nth-child(3) {
+    transform:
+        translateY(-7px)
+        rotate(-45deg);
+}
+
+
+/* ==================================================
+   COMPENSACIÓN DE NAVEGACIÓN INTERNA
+   ================================================== */
+
+main[id],
+main [id] {
+    scroll-margin-top:
+        var(--desplazamiento-interno, 120px);
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A PANTALLAS PEQUEÑAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    /*
+       Navegación accesible sin JavaScript.
+       Los enlaces permanecen visibles.
+    */
+
+    .header-container {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: var(--espacio-3);
+
+        min-height: 80px;
+    }
+
+    .logo {
+        align-items: center;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav-list {
+        width: 100%;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap:
+            var(--espacio-2)
+            var(--espacio-4);
+    }
+
+
+    /*
+       Menú móvil interactivo.
+       Se activa mediante
+       JavaScript con la clase .js-ready.
+    */
+
+    .js-ready .header-container {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    .js-ready .logo {
+        align-items: flex-start;
+    }
+
+    .js-ready .menu-toggle {
+        display: flex;
+    }
+
+    .js-ready .nav {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        max-height: 75vh;
+        overflow-y: auto;
+
+        padding:
+            var(--espacio-5)
+            var(--padding-lateral);
+
+        background-color: var(--color-marfil);
+
+        border-bottom: var(--borde-fino);
+
+        box-shadow: var(--sombra-suave);
+    }
+
+    .js-ready .nav.is-open {
+        display: block;
+    }
+
+    .js-ready .nav-list {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: var(--espacio-2);
+    }
+
+    .js-ready .nav-link {
+        display: flex;
+
+        width: 100%;
+
+        padding:
+            var(--espacio-3)
+            var(--espacio-2);
+    }
+
+    .js-ready .nav-contacto {
+        margin-top: var(--espacio-3);
+    }
+
+    main[id],
+    main [id] {
+        scroll-margin-top: 220px;
+    }
+
+    .js-ready main[id],
+    .js-ready main [id] {
+        scroll-margin-top:
+            var(--desplazamiento-interno, 100px);
+    }
+
+}
+
+
+/* Ajustes para dispositivos móviles */
+
+@media (max-width: 480px) {
+
+    .header-container {
+        padding-block: var(--espacio-3);
+    }
+
+    .logo-nombre {
+        font-size: 1.875rem;
+    }
+
+    .logo-subtitulo {
+        font-size: 0.5625rem;
+    }
+
+    .nav-list {
+        column-gap: var(--espacio-3);
+    }
+
+    .nav-link {
+        font-size: var(--font-xs);
+    }
+
+    .nav-contacto {
+        padding-inline: var(--espacio-4);
+    }
+
+}
+
+
+
+/* ==================================================
+   11. HERO PRINCIPAL
+   ================================================== */
+
+
+/* Contenedor principal del Hero */
+
+.hero {
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    min-height: 720px;
+    min-height: max(640px, calc(100svh - 96px));
+
+    padding-block:
+        var(--espacio-9)
+        var(--espacio-6);
+
+    background-color: var(--color-grafito-profundo);
+
+    color: var(--color-marfil);
+}
+
+
+/* ==================================================
+   FONDO FOTOGRÁFICO
+   ================================================== */
+
+.hero-background {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background-color: var(--color-grafito);
+
+    background-image:
+        url("../assets/images/hero-alvera.webp");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   SUPERPOSICIÓN DE COLOR
+   ================================================== */
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(28, 27, 25, 0.94) 0%,
+        rgba(28, 27, 25, 0.80) 45%,
+        rgba(28, 27, 25, 0.60) 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   CONTENEDOR DEL CONTENIDO
+   ================================================== */
+
+.hero-container {
+    position: relative;
+
+    z-index: var(--z-base);
+
+    display: flex;
+
+    flex: 1;
+
+    align-items: center;
+}
+
+
+/* Contenido editorial */
+
+.hero-content {
+    width: 100%;
+
+    max-width: 860px;
+
+    padding-block: var(--espacio-6);
+}
+
+
+/* ==================================================
+   ETIQUETA SUPERIOR
+   ================================================== */
+
+.hero-etiqueta {
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--espacio-3);
+
+    margin-bottom: var(--espacio-5);
+
+    font-family: var(--font-textos);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.6;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    color: var(--color-arena);
+}
+
+
+/* Línea decorativa */
+
+.hero-etiqueta::before {
+    content: "";
+
+    display: block;
+
+    width: 36px;
+
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* ==================================================
+   TÍTULO PRINCIPAL
+   ================================================== */
+
+.hero-titulo {
+    margin-bottom: var(--espacio-5);
+
+    font-family: var(--font-titulos);
+
+    font-size: var(--font-h1);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.05;
+
+    letter-spacing: -0.025em;
+
+    color: var(--color-marfil);
+}
+
+
+/* Segunda frase del eslogan */
+
+.hero-titulo span {
+    display: block;
+
+    margin-top: var(--espacio-2);
+
+    font-style: italic;
+
+    color: var(--color-arena);
+}
+
+
+/* ==================================================
+   DESCRIPCIÓN PRINCIPAL
+   ================================================== */
+
+.hero-descripcion {
+    max-width: 600px;
+
+    margin-bottom: var(--espacio-6);
+
+    font-size: clamp(
+        1rem,
+        1.5vw,
+        1.125rem
+    );
+
+    font-weight: var(--peso-regular);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-marfil);
+}
+
+
+/* ==================================================
+   LLAMADAS A LA ACCIÓN
+   ================================================== */
+
+.hero-acciones {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: var(--espacio-4);
+}
+
+
+/* Botón principal sobre fondo oscuro */
+
+.hero .btn-primary {
+    background-color: var(--color-cobre);
+
+    border-color: var(--color-cobre);
+
+    color: var(--color-grafito);
+}
+
+
+/* Botón secundario sobre fondo oscuro */
+
+.hero .btn-outline {
+    background-color: transparent;
+
+    border-color: var(--color-marfil);
+
+    color: var(--color-marfil);
+}
+
+
+/* Estados de interacción */
+
+@media (hover: hover) {
+
+    .hero .btn-primary:not(:disabled):hover {
+        background-color: var(--color-arena);
+
+        border-color: var(--color-arena);
+
+        color: var(--color-grafito);
+    }
+
+    .hero .btn-outline:not(:disabled):hover {
+        background-color: var(--color-marfil);
+
+        border-color: var(--color-marfil);
+
+        color: var(--color-grafito);
+    }
+
+}
+
+
+/* Indicador de foco sobre fondo oscuro */
+
+.hero :focus-visible {
+    outline-color: var(--color-marfil);
+}
+
+
+/* ==================================================
+   INDICADOR DE DESPLAZAMIENTO
+   ================================================== */
+
+.hero-scroll {
+    position: relative;
+
+    z-index: var(--z-base);
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    align-self: center;
+
+    justify-content: center;
+
+    gap: var(--espacio-2);
+
+    min-height: 44px;
+
+    margin-top: var(--espacio-6);
+
+    padding: var(--espacio-3);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-medium);
+
+    text-align: center;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--color-arena);
+
+    transition:
+        color var(--transicion-normal);
+}
+
+
+/* Icono de flecha */
+
+.scroll-icon {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 40px;
+
+    height: 40px;
+
+    border: 1px solid currentColor;
+
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+
+    line-height: 1;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* Interacción con el indicador */
+
+@media (hover: hover) {
+
+    .hero-scroll:hover {
+        color: var(--color-marfil);
+    }
+
+    .hero-scroll:hover .scroll-icon {
+        transform: translateY(4px);
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .hero {
+        min-height: 640px;
+
+        padding-block:
+            var(--espacio-8)
+            var(--espacio-5);
+    }
+
+    .hero-content {
+        max-width: 720px;
+    }
+
+    .hero-background {
+        background-position: center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(28, 27, 25, 0.94) 0%,
+            rgba(28, 27, 25, 0.72) 100%
+        );
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 600px;
+
+        padding-block:
+            var(--espacio-7)
+            var(--espacio-5);
+    }
+
+    .hero-content {
+        padding-block: var(--espacio-4);
+    }
+
+    .hero-etiqueta {
+        font-size: 0.625rem;
+
+        letter-spacing: 0.12em;
+
+        margin-bottom: var(--espacio-4);
+    }
+
+    .hero-etiqueta::before {
+        width: 24px;
+    }
+
+    .hero-titulo {
+        font-size: clamp(
+            2.5rem,
+            10vw,
+            3.25rem
+        );
+
+        margin-bottom: var(--espacio-5);
+    }
+
+    .hero-descripcion {
+        font-size: var(--font-sm);
+
+        margin-bottom: var(--espacio-5);
+    }
+
+    .hero-acciones {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: var(--espacio-3);
+    }
+
+    .hero-acciones .btn {
+        width: 100%;
+    }
+
+    .hero-background {
+        background-position: 60% center;
+    }
+
+    .hero-scroll {
+        margin-top: var(--espacio-4);
+
+        font-size: 0.625rem;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-scroll:hover .scroll-icon {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   12. NOSOTROS
+   Presentación corporativa
+   ================================================== */
+
+
+/* Contenedor principal de la sección */
+
+.nosotros {
+    position: relative;
+
+    padding-block: var(--padding-seccion);
+
+    background-color: var(--color-marfil);
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   DISTRIBUCIÓN EDITORIAL
+   ================================================== */
+
+.nosotros-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: clamp(
+        2rem,
+        5vw,
+        5rem
+    );
+}
+
+
+/* ==================================================
+   COMPOSICIÓN FOTOGRÁFICA
+   ================================================== */
+
+.nosotros-visual {
+    position: relative;
+
+    min-width: 0;
+
+    --marco-foto-espacio: var(--espacio-4);
+}
+
+
+/* Contenedor de la fotografía */
+
+.nosotros-imagen {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow: hidden;
+
+    background-color: var(--color-marfil);
+}
+
+
+/* Marco decorativo con separación uniforme alrededor de la fotografía; excluye el pie de foto. */
+
+.nosotros-imagen::before {
+    content: "";
+
+    grid-area: 1 / 1;
+
+    border: 1px solid var(--color-cobre);
+
+    pointer-events: none;
+}
+
+
+/* Fotografía del estudio */
+
+.nosotros-imagen img {
+    display: block;
+
+    grid-area: 1 / 1;
+
+    width: calc(100% - 2 * var(--marco-foto-espacio));
+    margin: var(--marco-foto-espacio);
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    background-color: var(--color-arena);
+
+    color: var(--color-grafito);
+
+    font-size: var(--font-sm);
+
+    clip-path: inset(0);
+
+    transition:
+        transform var(--transicion-imagen),
+        clip-path var(--transicion-imagen);
+}
+
+
+/* Pie de fotografía */
+
+.nosotros-imagen figcaption {
+    position: relative;
+
+    grid-area: 2 / 1;
+
+    padding-block: var(--espacio-4);
+
+    background-color: var(--color-marfil);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.6;
+
+    letter-spacing: 0.06em;
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* Interacción fotográfica */
+
+@media (hover: hover) {
+
+    .nosotros-imagen:hover img {
+        transform: scale(1.025);
+        clip-path: inset(1.2195122%);
+    }
+
+}
+
+
+/* ==================================================
+   CONTENIDO CORPORATIVO
+   ================================================== */
+
+.nosotros-content {
+    min-width: 0;
+}
+
+
+/* Etiqueta superior */
+
+.nosotros-content .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--espacio-3);
+
+    margin-bottom: var(--espacio-5);
+}
+
+
+/* Línea decorativa de la etiqueta */
+
+.nosotros-content .section-etiqueta::before {
+    content: "";
+
+    display: block;
+
+    width: 32px;
+
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* Título de la sección */
+
+.nosotros-content .section-titulo {
+    margin-bottom: var(--espacio-5);
+
+    font-weight: var(--peso-medium);
+
+    letter-spacing: -0.02em;
+}
+
+
+/* Segunda frase del título */
+
+.nosotros-content .section-titulo span {
+    display: block;
+
+    margin-top: var(--espacio-1);
+
+    font-style: italic;
+
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* ==================================================
+   DESCRIPCIÓN DEL ESTUDIO
+   ================================================== */
+
+.nosotros-descripcion {
+    margin-bottom: var(--espacio-4);
+
+    font-size: var(--font-base);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* Párrafo introductorio destacado */
+
+.nosotros-descripcion:first-of-type {
+    font-size: var(--font-md);
+}
+
+
+/* Primer párrafo después del título */
+
+.nosotros-content .section-titulo
++ .nosotros-descripcion {
+    font-size: var(--font-md);
+
+    font-weight: var(--peso-medium);
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   VALORES CORPORATIVOS
+   ================================================== */
+
+.nosotros-valores {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: var(--espacio-4);
+
+    margin-block: var(--espacio-6);
+
+    padding-block: var(--espacio-5);
+
+    border-top: var(--borde-fino);
+
+    border-bottom: var(--borde-fino);
+}
+
+
+/* Tarjeta individual */
+
+.nosotros-valores .valor {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--espacio-2);
+
+    min-width: 0;
+}
+
+
+/* Numeración editorial */
+
+.valor-numero {
+    display: block;
+
+    font-family: var(--font-titulos);
+
+    font-size: 2rem;
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1;
+
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* Título de cada valor */
+
+.nosotros-valores .valor h3 {
+    font-family: var(--font-titulos);
+
+    font-size: clamp(
+        1.25rem,
+        2vw,
+        1.5rem
+    );
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.2;
+
+    color: var(--color-grafito);
+}
+
+
+/* Descripción de cada valor */
+
+.nosotros-valores .valor p {
+    font-size: var(--font-xs);
+
+    line-height: 1.7;
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   LLAMADA A LA ACCIÓN
+   ================================================== */
+
+.nosotros-content .btn-outline {
+    max-width: 100%;
+}
+
+
+/* Flecha del botón */
+
+.nosotros-content .btn-outline span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* Interacción con el botón */
+
+@media (hover: hover) {
+
+    .nosotros-content .btn-outline:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .nosotros-container {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: var(--espacio-7);
+    }
+
+    .nosotros-visual {
+        width: 100%;
+
+        max-width: 680px;
+
+        margin-inline: auto;
+    }
+
+    .nosotros-imagen img {
+        aspect-ratio: 5 / 4;
+    }
+
+    .nosotros-content {
+        width: 100%;
+
+        max-width: 760px;
+
+        margin-inline: auto;
+    }
+
+    .nosotros-valores {
+        gap: var(--espacio-5);
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .nosotros {
+        padding-block: var(--espacio-8);
+    }
+
+    .nosotros-container {
+        gap: var(--espacio-6);
+    }
+
+    .nosotros-visual {
+        --marco-foto-espacio: var(--espacio-3);
+    }
+
+    .nosotros-imagen img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .nosotros-imagen figcaption {
+        font-size: 0.6875rem;
+    }
+
+    .nosotros-content .section-etiqueta {
+        gap: var(--espacio-2);
+
+        letter-spacing: 0.10em;
+    }
+
+    .nosotros-content .section-etiqueta::before {
+        width: 24px;
+    }
+
+    .nosotros-content .section-titulo {
+        font-size: clamp(
+            2.25rem,
+            9vw,
+            3rem
+        );
+    }
+
+    .nosotros-descripcion {
+        font-size: var(--font-sm);
+    }
+
+    .nosotros-content .section-titulo
+    + .nosotros-descripcion {
+        font-size: var(--font-base);
+    }
+
+    .nosotros-valores {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: var(--espacio-5);
+
+        padding-block: var(--espacio-5);
+    }
+
+    .nosotros-valores .valor {
+        display: grid;
+
+        grid-template-columns:
+            48px
+            minmax(0, 1fr);
+
+        column-gap: var(--espacio-3);
+
+        row-gap: var(--espacio-1);
+
+        align-items: start;
+    }
+
+    .nosotros-valores .valor-numero {
+        grid-column: 1;
+
+        grid-row: 1 / 3;
+    }
+
+    .nosotros-valores .valor h3 {
+        grid-column: 2;
+
+        grid-row: 1;
+
+        font-size: 1.5rem;
+    }
+
+    .nosotros-valores .valor p {
+        grid-column: 2;
+
+        grid-row: 2;
+
+        font-size: var(--font-sm);
+    }
+
+    .nosotros-content .btn-outline {
+        width: 100%;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nosotros-imagen:hover img {
+        transform: none;
+        clip-path: inset(0);
+    }
+
+    .nosotros-content .btn-outline:hover span {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   13. SERVICIOS
+   ================================================== */
+
+
+/* Contenedor principal de la sección */
+
+.servicios {
+    padding-block: var(--padding-seccion);
+
+    background-color: var(--color-arena);
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   ENCABEZADO DE LA SECCIÓN
+   ================================================== */
+
+.servicios .section-header {
+    max-width: 800px;
+}
+
+
+/* Etiqueta superior */
+
+.servicios .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--espacio-3);
+
+    color: var(--color-grafito);
+}
+
+
+/* Líneas decorativas */
+
+.servicios .section-etiqueta::before,
+.servicios .section-etiqueta::after {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre-oscuro);
+}
+
+
+/* Título principal */
+
+.servicios .section-titulo {
+    letter-spacing: -0.02em;
+}
+
+
+/* Segunda frase del título */
+
+.servicios .section-titulo span {
+    display: block;
+
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* Descripción de la sección */
+
+.servicios .section-descripcion {
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   CUADRÍCULA DE SERVICIOS
+   ================================================== */
+
+.servicios-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(
+        1.25rem,
+        2.5vw,
+        2rem
+    );
+}
+
+
+/* ==================================================
+   TARJETAS CORPORATIVAS
+   ================================================== */
+
+.servicio-card {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--color-blanco);
+
+    border: var(--borde-fino);
+
+    transition:
+        transform var(--transicion-tarjeta),
+        box-shadow var(--transicion-tarjeta);
+}
+
+
+/* ==================================================
+   IMÁGENES DE LOS SERVICIOS
+   ================================================== */
+
+.servicio-imagen {
+    position: relative;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    background-color: var(--color-marfil);
+}
+
+
+/* Fotografía individual */
+
+.servicio-imagen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    color: var(--color-grafito);
+
+    font-size: var(--font-sm);
+
+    transition:
+        transform var(--transicion-imagen);
+}
+
+
+/* ==================================================
+   CONTENIDO DE LAS TARJETAS
+   ================================================== */
+
+.servicio-content {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: clamp(
+        1.25rem,
+        2.5vw,
+        2rem
+    );
+}
+
+
+/* Numeración editorial */
+
+.servicio-numero {
+    display: block;
+
+    margin-bottom: var(--espacio-3);
+
+    font-family: var(--font-titulos);
+
+    font-size: 2rem;
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1;
+
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* Título del servicio */
+
+.servicio-content h3 {
+    margin-bottom: var(--espacio-4);
+
+    font-family: var(--font-titulos);
+
+    font-size: clamp(
+        1.75rem,
+        2.5vw,
+        2.25rem
+    );
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.15;
+
+    color: var(--color-grafito);
+}
+
+
+/* Descripción del servicio */
+
+.servicio-content > p {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-sm);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   LISTA DE ESPECIALIDADES
+   ================================================== */
+
+.servicio-lista {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--espacio-3);
+
+    margin-bottom: var(--espacio-5);
+
+    padding-block: var(--espacio-5);
+
+    border-top: var(--borde-fino);
+}
+
+
+/* Elemento individual de la lista */
+
+.servicio-lista li {
+    position: relative;
+
+    padding-left: var(--espacio-5);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.6;
+
+    color: var(--color-grafito);
+}
+
+
+/* Viñeta decorativa */
+
+.servicio-lista li::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0.8em;
+    left: 0;
+
+    width: 10px;
+    height: 1px;
+
+    background-color: var(--color-cobre-oscuro);
+}
+
+
+/* ==================================================
+   ENLACE DE CONSULTA
+   ================================================== */
+
+.servicio-link {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: var(--espacio-3);
+
+    min-height: 44px;
+
+    margin-top: auto;
+
+    padding-block:
+        var(--espacio-4)
+        var(--espacio-2);
+
+    border-top: var(--borde-fino);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-semibold);
+
+    color: var(--color-cobre-oscuro);
+
+    transition:
+        color var(--transicion-normal);
+}
+
+
+/* Flecha del enlace */
+
+.servicio-link span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    font-size: 1.25rem;
+
+    line-height: 1;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* ==================================================
+   INTERACCIONES VISUALES
+   ================================================== */
+
+@media (hover: hover) {
+
+    .servicio-card:hover {
+        transform: translateY(-4px);
+
+        box-shadow: var(--sombra-media);
+    }
+
+    .servicio-card:hover .servicio-imagen img {
+        transform: scale(1.04);
+    }
+
+    .servicio-link:hover {
+        color: var(--color-grafito);
+    }
+
+    .servicio-link:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* Navegación mediante teclado */
+
+.servicio-link:focus-visible {
+    outline-color: var(--color-cobre-oscuro);
+}
+
+
+/* ==================================================
+   LLAMADA A LA ACCIÓN
+   ================================================== */
+
+.servicios-cta {
+    max-width: 900px;
+
+    margin-inline: auto;
+
+    margin-top: var(--espacio-8);
+
+    padding-top: var(--espacio-7);
+
+    border-top: 1px solid var(--color-cobre);
+
+    text-align: center;
+}
+
+
+/* Título de la llamada a la acción */
+
+.servicios-cta h3 {
+    margin-bottom: var(--espacio-3);
+
+    font-family: var(--font-titulos);
+
+    font-size: clamp(
+        2rem,
+        3.5vw,
+        3rem
+    );
+
+    font-weight: var(--peso-medium);
+
+    line-height: var(--linea-titulo);
+
+    color: var(--color-grafito);
+}
+
+
+/* Descripción de la llamada a la acción */
+
+.servicios-cta p {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-base);
+
+    color: var(--color-grafito);
+}
+
+
+/* Botón principal */
+
+.servicios-cta .btn-primary {
+    max-width: 100%;
+}
+
+
+/* Flecha del botón */
+
+.servicios-cta .btn-primary span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* Interacción con el botón */
+
+@media (hover: hover) {
+
+    .servicios-cta .btn-primary:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .servicios-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: var(--espacio-5);
+    }
+
+    .servicios-grid .servicio-card:last-child {
+        grid-column: 1 / -1;
+
+        width: 100%;
+
+        max-width: 520px;
+
+        justify-self: center;
+    }
+
+    .servicio-content {
+        padding: var(--espacio-5);
+    }
+
+    .servicios-cta {
+        margin-top: var(--espacio-7);
+
+        padding-top: var(--espacio-6);
+    }
+
+}
+
+
+/* ==================================================
+   ADAPTACIÓN A PANTALLAS ESTRECHAS
+   ================================================== */
+
+@media (max-width: 640px) {
+
+    .servicios-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        max-width: 520px;
+
+        margin-inline: auto;
+    }
+
+    .servicios-grid .servicio-card:last-child {
+        grid-column: auto;
+
+        max-width: none;
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .servicios {
+        padding-block: var(--espacio-8);
+    }
+
+    .servicios .section-header {
+        margin-bottom: var(--espacio-6);
+    }
+
+    .servicios .section-etiqueta {
+        gap: var(--espacio-2);
+
+        letter-spacing: 0.10em;
+    }
+
+    .servicios .section-etiqueta::before,
+    .servicios .section-etiqueta::after {
+        width: 16px;
+    }
+
+    .servicios .section-titulo {
+        font-size: clamp(
+            2.25rem,
+            9vw,
+            3rem
+        );
+    }
+
+    .servicios .section-descripcion {
+        font-size: var(--font-sm);
+    }
+
+    .servicio-content {
+        padding: var(--espacio-5);
+    }
+
+    .servicio-content h3 {
+        font-size: 1.875rem;
+    }
+
+    .servicio-numero {
+        font-size: 1.75rem;
+    }
+
+    .servicio-lista {
+        gap: var(--espacio-2);
+    }
+
+    .servicios-cta {
+        margin-top: var(--espacio-6);
+
+        padding-top: var(--espacio-6);
+    }
+
+    .servicios-cta h3 {
+        font-size: 2rem;
+    }
+
+    .servicios-cta p {
+        font-size: var(--font-sm);
+    }
+
+    .servicios-cta .btn-primary {
+        width: 100%;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .servicio-card:hover {
+        transform: none;
+    }
+
+    .servicio-card:hover .servicio-imagen img {
+        transform: none;
+    }
+
+    .servicio-link:hover span,
+    .servicios-cta .btn-primary:hover span {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   14. PROYECTOS DESTACADOS
+   ================================================== */
+
+
+/* Contenedor principal de la sección */
+
+.proyectos-destacados {
+    padding-block: var(--padding-seccion);
+
+    background-color: var(--color-grafito);
+
+    color: var(--color-marfil);
+}
+
+
+/* ==================================================
+   ENCABEZADO DE LA SECCIÓN
+   ================================================== */
+
+.proyectos-destacados .section-header {
+    max-width: 800px;
+}
+
+
+/* Etiqueta superior */
+
+.proyectos-destacados .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--espacio-3);
+
+    color: var(--color-arena);
+}
+
+
+/* Líneas decorativas */
+
+.proyectos-destacados .section-etiqueta::before,
+.proyectos-destacados .section-etiqueta::after {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* Título principal */
+
+.proyectos-destacados .section-titulo {
+    letter-spacing: -0.02em;
+
+    color: var(--color-marfil);
+}
+
+
+/* Segunda frase del título */
+
+.proyectos-destacados .section-titulo span {
+    display: block;
+
+    color: var(--color-arena);
+}
+
+
+/* Descripción de la sección */
+
+.proyectos-destacados .section-descripcion {
+    color: var(--color-arena);
+}
+
+
+/* ==================================================
+   CUADRÍCULA DE PROYECTOS
+   ================================================== */
+
+.proyectos-destacados .proyectos-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(
+        1.5rem,
+        4vw,
+        3rem
+    );
+}
+
+
+/* ==================================================
+   TARJETAS DE PROYECTOS
+   ================================================== */
+
+.proyectos-destacados .proyecto-card {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--color-grafito-profundo);
+
+    border: 1px solid rgba(216, 199, 180, 0.20);
+
+    transition:
+        border-color var(--transicion-normal);
+}
+
+
+/* ==================================================
+   COMPOSICIÓN FOTOGRÁFICA
+   ================================================== */
+
+.proyectos-destacados .proyecto-imagen {
+    position: relative;
+
+    display: block;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    background-color: var(--color-arena);
+}
+
+
+/* Fotografía del proyecto */
+
+.proyectos-destacados .proyecto-imagen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    color: var(--color-grafito);
+
+    font-size: var(--font-sm);
+
+    transition:
+        transform var(--transicion-imagen);
+}
+
+
+/* ==================================================
+   ICONO SOBRE LA FOTOGRAFÍA
+   ================================================== */
+
+.proyectos-destacados .proyecto-icono {
+    position: absolute;
+
+    right: var(--espacio-4);
+    bottom: var(--espacio-4);
+
+    z-index: var(--z-base);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background-color: var(--color-grafito-profundo);
+
+    color: var(--color-marfil);
+
+    border: 1px solid var(--color-arena);
+
+    font-size: 1.5rem;
+
+    line-height: 1;
+
+    transition:
+        background-color var(--transicion-normal),
+        color var(--transicion-normal),
+        transform var(--transicion-normal);
+}
+
+
+/* ==================================================
+   CONTENIDO DEL PROYECTO
+   ================================================== */
+
+.proyectos-destacados .proyecto-content {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding: clamp(
+        1.5rem,
+        3vw,
+        2.5rem
+    );
+}
+
+
+/* Categoría editorial */
+
+.proyectos-destacados .proyecto-categoria {
+    margin-bottom: var(--espacio-3);
+
+    font-family: var(--font-textos);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.6;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--color-arena);
+}
+
+
+/* Nombre del proyecto */
+
+.proyectos-destacados .proyecto-nombre {
+    margin-bottom: var(--espacio-4);
+
+    font-family: var(--font-titulos);
+
+    font-size: clamp(
+        2rem,
+        3.5vw,
+        3rem
+    );
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.1;
+
+    color: var(--color-marfil);
+}
+
+
+/* Descripción del proyecto */
+
+.proyectos-destacados .proyecto-descripcion {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-sm);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-arena);
+}
+
+
+/* ==================================================
+   ESTADO DEL PROYECTO
+   ================================================== */
+
+.proyectos-destacados .proyecto-estado {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: var(--espacio-2);
+
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-medium);
+
+    color: var(--color-cobre);
+}
+
+
+/* Indicador decorativo */
+
+.proyectos-destacados .proyecto-estado::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* ==================================================
+   ENLACE INDIVIDUAL DEL PROYECTO
+   ================================================== */
+
+.proyectos-destacados .proyecto-link {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--espacio-3);
+
+    width: 100%;
+
+    min-height: 44px;
+
+    margin-top: auto;
+
+    padding-top: var(--espacio-4);
+
+    border-top:
+        1px solid rgba(216, 199, 180, 0.25);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-semibold);
+
+    color: var(--color-marfil);
+
+    transition:
+        color var(--transicion-normal);
+}
+
+
+/* Flecha del enlace */
+
+.proyectos-destacados .proyecto-link span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    font-size: 1.25rem;
+
+    line-height: 1;
+
+    color: var(--color-arena);
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* ==================================================
+   INTERACCIONES VISUALES
+   ================================================== */
+
+@media (hover: hover) {
+
+    .proyectos-destacados .proyecto-card:hover {
+        border-color: var(--color-cobre);
+    }
+
+    .proyectos-destacados .proyecto-card:hover
+    .proyecto-imagen img {
+        transform: scale(1.05);
+    }
+
+    .proyectos-destacados .proyecto-imagen:hover
+    .proyecto-icono {
+        background-color: var(--color-marfil);
+
+        color: var(--color-grafito);
+
+        transform: translate(2px, -2px);
+    }
+
+    .proyectos-destacados .proyecto-link:hover {
+        color: var(--color-cobre);
+    }
+
+    .proyectos-destacados .proyecto-link:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   ACCESIBILIDAD Y NAVEGACIÓN POR TECLADO
+   ================================================== */
+
+.proyectos-destacados :focus-visible {
+    outline-color: var(--color-marfil);
+}
+
+
+/* Foco interior de la fotografía */
+
+.proyectos-destacados .proyecto-imagen:focus-visible {
+    outline: 3px solid var(--color-grafito-profundo);
+
+    outline-offset: -6px;
+
+    box-shadow:
+        inset 0 0 0 9px var(--color-marfil);
+}
+
+
+/* Indicador visible sobre la fotografía */
+
+.proyectos-destacados .proyecto-imagen:focus-visible
+.proyecto-icono {
+    background-color: var(--color-marfil);
+
+    color: var(--color-grafito);
+
+    outline: 2px solid var(--color-grafito-profundo);
+
+    outline-offset: 2px;
+}
+
+
+/* ==================================================
+   ENLACE AL PORTAFOLIO COMPLETO
+   ================================================== */
+
+.proyectos-destacados .proyectos-acciones {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-top: var(--espacio-7);
+}
+
+
+/* Botón sobre fondo oscuro */
+
+.proyectos-destacados .btn-outline {
+    max-width: 100%;
+
+    background-color: transparent;
+
+    border-color: var(--color-marfil);
+
+    color: var(--color-marfil);
+}
+
+
+/* Flecha del botón */
+
+.proyectos-destacados .btn-outline span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* Interacción con el botón */
+
+@media (hover: hover) {
+
+    .proyectos-destacados
+    .btn-outline:not(:disabled):hover {
+        background-color: var(--color-marfil);
+
+        border-color: var(--color-marfil);
+
+        color: var(--color-grafito);
+    }
+
+    .proyectos-destacados .btn-outline:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .proyectos-destacados .proyectos-grid {
+        gap: var(--espacio-5);
+    }
+
+    .proyectos-destacados .proyecto-content {
+        padding: var(--espacio-5);
+    }
+
+    .proyectos-destacados .proyecto-nombre {
+        font-size: clamp(
+            1.875rem,
+            3.5vw,
+            2.5rem
+        );
+    }
+
+}
+
+
+/* ==================================================
+   ADAPTACIÓN A PANTALLAS ESTRECHAS
+   ================================================== */
+
+@media (max-width: 640px) {
+
+    .proyectos-destacados .proyectos-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        max-width: 600px;
+
+        margin-inline: auto;
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .proyectos-destacados {
+        padding-block: var(--espacio-8);
+    }
+
+    .proyectos-destacados .section-header {
+        margin-bottom: var(--espacio-6);
+    }
+
+    .proyectos-destacados .section-etiqueta {
+        gap: var(--espacio-2);
+
+        letter-spacing: 0.10em;
+    }
+
+    .proyectos-destacados .section-etiqueta::before,
+    .proyectos-destacados .section-etiqueta::after {
+        width: 16px;
+    }
+
+    .proyectos-destacados .section-titulo {
+        font-size: clamp(
+            2.25rem,
+            9vw,
+            3rem
+        );
+    }
+
+    .proyectos-destacados .section-descripcion {
+        font-size: var(--font-sm);
+    }
+
+    .proyectos-destacados .proyecto-content {
+        padding: var(--espacio-5);
+    }
+
+    .proyectos-destacados .proyecto-nombre {
+        font-size: 2rem;
+    }
+
+    .proyectos-destacados .proyecto-categoria {
+        letter-spacing: 0.08em;
+    }
+
+    .proyectos-destacados .proyecto-icono {
+        right: var(--espacio-3);
+        bottom: var(--espacio-3);
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 1.25rem;
+    }
+
+    .proyectos-destacados .proyectos-acciones {
+        margin-top: var(--espacio-6);
+    }
+
+    .proyectos-destacados .btn-outline {
+        width: 100%;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .proyectos-destacados .proyecto-card:hover
+    .proyecto-imagen img,
+
+    .proyectos-destacados .proyecto-imagen:hover
+    .proyecto-icono,
+
+    .proyectos-destacados .proyecto-link:hover span,
+
+    .proyectos-destacados .btn-outline:hover span {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   15. CONTACTO Y FORMULARIO
+   ================================================== */
+
+
+/* Contenedor principal de la sección */
+
+.contacto {
+    padding-block: var(--padding-seccion);
+
+    background-color: var(--color-marfil);
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   DISTRIBUCIÓN DE LA SECCIÓN
+   ================================================== */
+
+.contacto-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+
+    gap: clamp(
+        2rem,
+        5vw,
+        5rem
+    );
+}
+
+
+/* ==================================================
+   CONTENIDO CORPORATIVO
+   ================================================== */
+
+.contacto-content {
+    min-width: 0;
+}
+
+
+/* Etiqueta superior */
+
+.contacto-content .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--espacio-3);
+
+    margin-bottom: var(--espacio-5);
+}
+
+
+/* Línea decorativa */
+
+.contacto-content .section-etiqueta::before {
+    content: "";
+
+    width: 32px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* Título principal */
+
+.contacto-content .section-titulo {
+    letter-spacing: -0.02em;
+
+    color: var(--color-grafito);
+}
+
+
+/* Segunda frase del título */
+
+.contacto-content .section-titulo span {
+    display: block;
+
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* Descripción corporativa */
+
+.contacto-descripcion {
+    margin-bottom: var(--espacio-6);
+
+    font-size: var(--font-base);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   FOTOGRAFÍA CORPORATIVA
+   ================================================== */
+
+.contacto-imagen {
+    position: relative;
+
+    margin-block: var(--espacio-6);
+
+    overflow: hidden;
+
+    background-color: var(--color-arena);
+}
+
+
+.contacto-imagen img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    color: var(--color-grafito);
+
+    font-size: var(--font-sm);
+
+    transition:
+        transform var(--transicion-imagen);
+}
+
+
+@media (hover: hover) {
+
+    .contacto-imagen:hover img {
+        transform: scale(1.03);
+    }
+
+}
+
+
+/* ==================================================
+   INFORMACIÓN DE CONTACTO
+   ================================================== */
+
+.contacto-info {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: var(--espacio-4);
+
+    margin-top: var(--espacio-6);
+}
+
+
+.contacto-item {
+    min-width: 0;
+
+    padding-block: var(--espacio-4);
+
+    border-top: var(--borde-fino);
+}
+
+
+.contacto-item h3 {
+    margin-bottom: var(--espacio-2);
+
+    font-family: var(--font-titulos);
+
+    font-size: 1.5rem;
+
+    font-weight: var(--peso-semibold);
+
+    color: var(--color-grafito);
+}
+
+
+.contacto-item p {
+    font-size: var(--font-sm);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   CONTENEDOR DEL FORMULARIO
+   ================================================== */
+
+.contacto-formulario {
+    min-width: 0;
+
+    padding: clamp(
+        1.5rem,
+        3.5vw,
+        3rem
+    );
+
+    background-color: var(--color-blanco);
+
+    border: var(--borde-fino);
+
+    box-shadow: var(--sombra-suave);
+}
+
+
+/* Título del formulario */
+
+.contacto-formulario h3 {
+    margin-bottom: var(--espacio-3);
+
+    font-family: var(--font-titulos);
+
+    font-size: clamp(
+        2rem,
+        3vw,
+        2.75rem
+    );
+
+    font-weight: var(--peso-medium);
+
+    color: var(--color-grafito);
+}
+
+
+/* Descripción introductoria */
+
+.contacto-formulario > p {
+    margin-bottom: var(--espacio-4);
+
+    font-size: var(--font-sm);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* Nota informativa */
+
+.contacto-formulario .form-nota {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-xs);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   DISTRIBUCIÓN DE LOS CAMPOS
+   ================================================== */
+
+.form-contacto {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: var(--espacio-5);
+}
+
+
+.form-contacto .form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--espacio-2);
+
+    min-width: 0;
+}
+
+
+/* ==================================================
+   ETIQUETAS DEL FORMULARIO
+   ================================================== */
+
+.form-contacto .form-group label {
+    font-family: var(--font-textos);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.5;
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   CAMPOS DE TEXTO Y SELECCIÓN
+   ================================================== */
+
+.form-contacto .form-group input,
+.form-contacto .form-group select,
+.form-contacto .form-group textarea {
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 48px;
+
+    padding:
+        var(--espacio-3)
+        var(--espacio-4);
+
+    background-color: var(--color-blanco);
+
+    border: 1px solid var(--color-gris);
+
+    border-radius: 0;
+
+    font-family: var(--font-textos);
+
+    font-size: var(--font-base);
+
+    line-height: 1.5;
+
+    color: var(--color-grafito);
+
+    transition:
+        border-color var(--transicion-rapida),
+        background-color var(--transicion-rapida);
+}
+
+
+/* Texto de ejemplo */
+
+.form-contacto input::placeholder,
+.form-contacto textarea::placeholder {
+    color: var(--color-texto-secundario);
+
+    opacity: 1;
+}
+
+
+/* Menús desplegables */
+
+.form-contacto select {
+    cursor: pointer;
+}
+
+
+/* Opciones de los menús */
+
+.form-contacto select option {
+    background-color: var(--color-blanco);
+
+    color: var(--color-grafito);
+}
+
+
+/* Área de mensaje */
+
+.form-contacto .form-group textarea {
+    min-height: 160px;
+
+    resize: vertical;
+}
+
+
+/* ==================================================
+   ESTADOS DE INTERACCIÓN
+   ================================================== */
+
+@media (hover: hover) {
+
+    .form-contacto .form-group input:hover,
+    .form-contacto .form-group select:hover,
+    .form-contacto .form-group textarea:hover {
+        border-color: var(--color-cobre-oscuro);
+    }
+
+}
+
+
+/* Campo seleccionado */
+
+.form-contacto .form-group input:focus,
+.form-contacto .form-group select:focus,
+.form-contacto .form-group textarea:focus {
+    border-color: var(--color-cobre-oscuro);
+
+    background-color: var(--color-blanco);
+
+    outline: 2px solid var(--color-cobre-oscuro);
+
+    outline-offset: 2px;
+}
+
+
+/* ==================================================
+   ESTADOS DE VALIDACIÓN
+   ================================================== */
+
+.form-contacto .form-group [aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+
+.form-contacto .form-group
+[aria-invalid="true"]:focus {
+    outline-color: var(--color-error);
+}
+
+
+/* Mensajes individuales de validación */
+
+.form-contacto .form-error {
+    margin: 0;
+
+    color: var(--color-error);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Estado inválido de la casilla de confirmación */
+
+.form-contacto .form-check
+input[type="checkbox"][aria-invalid="true"] {
+
+    box-shadow: 0 0 0 2px var(--color-error);
+
+}
+
+
+/* ==================================================
+   AVISO DEL FORMULARIO DEMOSTRATIVO
+   ================================================== */
+
+.form-contacto .form-aviso {
+    padding: var(--espacio-4);
+
+    background-color: var(--color-marfil);
+
+    border-left:
+        3px solid var(--color-cobre-oscuro);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.8;
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   CASILLA DE CONFIRMACIÓN
+   ================================================== */
+
+.form-contacto .form-check {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: var(--espacio-3);
+
+    min-height: 44px;
+}
+
+
+.form-contacto .form-check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    accent-color: var(--color-cobre-oscuro);
+
+    cursor: pointer;
+}
+
+
+.form-contacto .form-check label {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: var(--font-sm);
+
+    line-height: 1.7;
+
+    color: var(--color-grafito);
+
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   BOTÓN DE ENVÍO
+   ================================================== */
+
+.form-contacto .form-submit {
+    width: 100%;
+
+    min-height: 56px;
+}
+
+
+.form-contacto .form-submit span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+/* Estado deshabilitado */
+
+.form-contacto .form-submit:disabled {
+    background-color: var(--color-gris);
+
+    border-color: var(--color-gris);
+
+    color: var(--color-blanco);
+
+    opacity: 1;
+
+    cursor: not-allowed;
+}
+
+
+/* Interacción del botón habilitado */
+
+@media (hover: hover) {
+
+    .form-contacto
+    .form-submit:not(:disabled):hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   MENSAJES DE RETROALIMENTACIÓN
+   ================================================== */
+
+.form-contacto .form-feedback {
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.7;
+}
+
+
+.form-contacto .form-feedback:not(:empty) {
+    padding: var(--espacio-4);
+
+    background-color: var(--color-marfil);
+
+    border-left: 3px solid currentColor;
+}
+
+
+/* Mensaje de éxito */
+
+.form-contacto .form-feedback.is-success {
+    color: var(--color-exito);
+}
+
+
+/* Mensaje de error */
+
+.form-contacto .form-feedback.is-error {
+    color: var(--color-error);
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .contacto-container {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: var(--espacio-7);
+    }
+
+    .contacto-content,
+    .contacto-formulario {
+        width: 100%;
+
+        max-width: 760px;
+
+        margin-inline: auto;
+    }
+
+    .contacto-imagen img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .contacto-info {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==================================================
+   ADAPTACIÓN A PANTALLAS ESTRECHAS
+   ================================================== */
+
+@media (max-width: 640px) {
+
+    .contacto-info {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: var(--espacio-2);
+    }
+
+    .contacto-imagen img {
+        aspect-ratio: 4 / 3;
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .contacto {
+        padding-block: var(--espacio-8);
+    }
+
+    .contacto-container {
+        gap: var(--espacio-6);
+    }
+
+    .contacto-content .section-etiqueta {
+        gap: var(--espacio-2);
+
+        letter-spacing: 0.10em;
+    }
+
+    .contacto-content .section-etiqueta::before {
+        width: 24px;
+    }
+
+    .contacto-content .section-titulo {
+        font-size: clamp(
+            2.25rem,
+            9vw,
+            3rem
+        );
+    }
+
+    .contacto-descripcion {
+        font-size: var(--font-sm);
+    }
+
+    .contacto-formulario {
+        padding: var(--espacio-4);
+    }
+
+    .contacto-formulario h3 {
+        font-size: 2rem;
+    }
+
+    .form-contacto {
+        gap: var(--espacio-4);
+    }
+
+    .form-contacto .form-group textarea {
+        min-height: 140px;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contacto-imagen:hover img,
+
+    .form-contacto
+    .form-submit:not(:disabled):hover span {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   16. PIE DE PÁGINA
+   ================================================== */
+
+.footer {
+    padding-top: var(--padding-seccion);
+
+    background-color: var(--color-grafito-profundo);
+
+    color: var(--color-marfil);
+}
+
+
+/* ==================================================
+   DISTRIBUCIÓN PRINCIPAL
+   ================================================== */
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 0.8fr)
+        minmax(0, 1fr)
+        minmax(0, 1.2fr);
+
+    align-items: start;
+
+    gap: clamp(
+        1.5rem,
+        3vw,
+        3rem
+    );
+
+    padding-bottom: var(--espacio-8);
+}
+
+.footer-marca,
+.footer-columna {
+    min-width: 0;
+}
+
+
+/* ==================================================
+   IDENTIDAD CORPORATIVA
+   ================================================== */
+
+.footer-logo {
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--espacio-2);
+
+    max-width: 100%;
+
+    margin-bottom: var(--espacio-5);
+
+    color: var(--color-marfil);
+}
+
+.footer-logo .logo-nombre {
+    font-size: clamp(
+        2rem,
+        3vw,
+        2.75rem
+    );
+
+    color: var(--color-marfil);
+}
+
+.footer-logo .logo-subtitulo {
+    color: var(--color-arena);
+}
+
+
+/* Eslogan corporativo */
+
+.footer-eslogan {
+    margin-bottom: var(--espacio-4);
+
+    font-family: var(--font-titulos);
+
+    font-size: 1.5rem;
+
+    font-weight: var(--peso-medium);
+
+    font-style: italic;
+
+    line-height: 1.3;
+
+    color: var(--color-marfil);
+}
+
+
+/* Descripción corporativa */
+
+.footer-descripcion {
+    max-width: 340px;
+
+    font-size: var(--font-sm);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-arena);
+}
+
+
+/* ==================================================
+   TÍTULOS DE LAS COLUMNAS
+   ================================================== */
+
+.footer-titulo {
+    margin-bottom: var(--espacio-5);
+
+    font-family: var(--font-titulos);
+
+    font-size: 1.5rem;
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.2;
+
+    color: var(--color-marfil);
+}
+
+
+/* Línea decorativa */
+
+.footer-titulo::after {
+    content: "";
+
+    display: block;
+
+    width: 28px;
+    height: 1px;
+
+    margin-top: var(--espacio-3);
+
+    background-color: var(--color-cobre);
+}
+
+
+/* ==================================================
+   NAVEGACIÓN Y ESPECIALIDADES
+   ================================================== */
+
+.footer-lista {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--espacio-2);
+}
+
+.footer-lista li {
+    min-width: 0;
+
+    font-size: var(--font-sm);
+
+    line-height: 1.6;
+
+    color: var(--color-arena);
+}
+
+
+/* Enlaces del footer */
+
+.footer-lista a {
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 44px;
+
+    max-width: 100%;
+
+    padding-block: var(--espacio-1);
+
+    color: var(--color-arena);
+
+    transition:
+        color var(--transicion-normal);
+}
+
+
+/* Página actual */
+
+.footer-lista a[aria-current="page"] {
+    color: var(--color-marfil);
+
+    text-decoration: underline;
+
+    text-underline-offset: 5px;
+
+    text-decoration-color: var(--color-cobre);
+}
+
+
+/* Interacción mediante cursor */
+
+@media (hover: hover) {
+
+    .footer-lista a:hover {
+        color: var(--color-marfil);
+
+        text-decoration: underline;
+
+        text-underline-offset: 5px;
+
+        text-decoration-color: var(--color-cobre);
+    }
+
+}
+
+
+/* ==================================================
+   LLAMADA A LA ACCIÓN
+   ================================================== */
+
+.footer-contacto {
+    min-width: 0;
+}
+
+.footer-cta-texto {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-sm);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-arena);
+}
+
+
+/* Botón corporativo */
+
+.footer .footer-btn {
+    max-width: 100%;
+
+    padding-inline: var(--espacio-4);
+
+    background-color: transparent;
+
+    border-color: var(--color-marfil);
+
+    color: var(--color-marfil);
+}
+
+
+/* Flecha del botón */
+
+.footer-btn span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+@media (hover: hover) {
+
+    .footer .footer-btn:not(:disabled):hover {
+        background-color: var(--color-marfil);
+
+        border-color: var(--color-marfil);
+
+        color: var(--color-grafito);
+    }
+
+    .footer-btn:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   FRANJA INFERIOR DEL FOOTER
+   ================================================== */
+
+.footer-bottom {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: var(--espacio-5);
+
+    padding-block: var(--espacio-6);
+
+    border-top:
+        1px solid rgba(216, 199, 180, 0.25);
+}
+
+
+/* Información legal */
+
+.footer-legal {
+    flex: 1 1 300px;
+
+    min-width: 0;
+}
+
+.footer-copyright {
+    margin-bottom: var(--espacio-2);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.7;
+
+    color: var(--color-arena);
+}
+
+
+/* Aviso de proyecto ficticio */
+
+.footer-aviso {
+    font-size: var(--font-xs);
+
+    line-height: 1.7;
+
+    color: var(--color-arena);
+}
+
+
+/* Firma corporativa */
+
+.footer-firma {
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.7;
+
+    letter-spacing: 0.10em;
+
+    text-transform: uppercase;
+
+    color: var(--color-cobre);
+}
+
+
+/* ==================================================
+   BOTÓN PARA REGRESAR AL INICIO
+   ================================================== */
+
+.footer .back-to-top {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--color-cobre);
+
+    color: var(--color-marfil);
+
+    font-size: 1.5rem;
+
+    line-height: 1;
+
+    transition:
+        background-color var(--transicion-normal),
+        border-color var(--transicion-normal),
+        color var(--transicion-normal);
+}
+
+.footer .back-to-top span {
+    display: inline-block;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+@media (hover: hover) {
+
+    .footer .back-to-top:hover {
+        background-color: var(--color-marfil);
+
+        border-color: var(--color-marfil);
+
+        color: var(--color-grafito);
+    }
+
+    .footer .back-to-top:hover span {
+        transform: translateY(-3px);
+    }
+
+}
+
+
+/* ==================================================
+   ACCESIBILIDAD
+   ================================================== */
+
+.footer :focus-visible {
+    outline: 2px solid var(--color-marfil);
+
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .footer-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        column-gap: var(--espacio-6);
+
+        row-gap: var(--espacio-7);
+
+        padding-bottom: var(--espacio-7);
+    }
+
+    .footer-bottom {
+        gap: var(--espacio-4);
+    }
+
+}
+
+
+/* ==================================================
+   ADAPTACIÓN A PANTALLAS ESTRECHAS
+   ================================================== */
+
+@media (max-width: 640px) {
+
+    .footer-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: var(--espacio-6);
+    }
+
+    .footer-columna {
+        padding-top: var(--espacio-5);
+
+        border-top:
+            1px solid rgba(216, 199, 180, 0.20);
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .footer-legal {
+        flex: 0 1 auto;
+
+        width: 100%;
+    }
+
+    .footer .back-to-top {
+        align-self: flex-end;
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .footer {
+        padding-top: var(--espacio-8);
+    }
+
+    .footer-logo .logo-nombre {
+        font-size: 2.25rem;
+    }
+
+    .footer-eslogan {
+        font-size: 1.375rem;
+    }
+
+    .footer-titulo {
+        margin-bottom: var(--espacio-4);
+    }
+
+    .footer-lista {
+        gap: var(--espacio-1);
+    }
+
+    .footer .footer-btn {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        padding-block: var(--espacio-5);
+    }
+
+    .footer-firma {
+        letter-spacing: 0.08em;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-btn:hover span,
+
+    .footer .back-to-top:hover span {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   17. PÁGINA DE PROYECTOS
+   Portafolio arquitectónico
+   ================================================== */
+
+
+/* ==================================================
+   PORTADA DEL PORTAFOLIO
+   ================================================== */
+
+.pagina-proyectos .proyectos-hero {
+    position: relative;
+
+    isolation: isolate;
+
+    display: grid;
+
+    align-items: center;
+
+    min-height: clamp(
+        440px,
+        65svh,
+        680px
+    );
+
+    padding-block: var(--padding-seccion);
+
+    overflow: hidden;
+
+    background-color: var(--color-grafito);
+
+    color: var(--color-marfil);
+
+    text-align: center;
+}
+
+
+/* Fotografía de fondo */
+
+.pagina-proyectos .proyectos-hero-background {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background-image:
+        url("../assets/images/hero-proyectos.webp");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* Superposición oscura */
+
+.pagina-proyectos .proyectos-hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background: linear-gradient(
+        180deg,
+        rgba(28, 27, 25, 0.72),
+        rgba(28, 27, 25, 0.82)
+    );
+
+    pointer-events: none;
+}
+
+
+/* Contenido de la portada */
+
+.pagina-proyectos .proyectos-hero-container {
+    position: relative;
+}
+
+
+/* Etiqueta superior */
+
+.pagina-proyectos .proyectos-hero .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: var(--espacio-3);
+
+    margin-bottom: var(--espacio-5);
+
+    color: var(--color-arena);
+}
+
+
+/* Líneas decorativas */
+
+.pagina-proyectos .proyectos-hero .section-etiqueta::before,
+
+.pagina-proyectos .proyectos-hero .section-etiqueta::after {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* Título principal */
+
+.pagina-proyectos .proyectos-hero h1 {
+    max-width: 1000px;
+
+    margin-inline: auto;
+
+    margin-bottom: var(--espacio-5);
+
+    font-family: var(--font-titulos);
+
+    font-size: var(--font-h1);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.1;
+
+    letter-spacing: -0.02em;
+
+    color: var(--color-marfil);
+}
+
+
+/* Segunda línea del título */
+
+.pagina-proyectos .proyectos-hero h1 span {
+    display: block;
+
+    font-style: italic;
+
+    color: var(--color-arena);
+}
+
+
+/* Descripción de la portada */
+
+.pagina-proyectos .proyectos-hero-descripcion {
+    max-width: 620px;
+
+    margin-inline: auto;
+
+    margin-bottom: var(--espacio-6);
+
+    font-size: var(--font-md);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-marfil);
+}
+
+
+/* Botón principal de la portada */
+
+.pagina-proyectos .proyectos-hero .btn-primary {
+    max-width: 100%;
+
+    background-color: var(--color-cobre);
+
+    border-color: var(--color-cobre);
+
+    color: var(--color-grafito-profundo);
+}
+
+
+.pagina-proyectos .proyectos-hero .btn-primary span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+@media (hover: hover) {
+
+    .pagina-proyectos .proyectos-hero
+    .btn-primary:not(:disabled):hover {
+        background-color: var(--color-arena);
+
+        border-color: var(--color-arena);
+
+        color: var(--color-grafito-profundo);
+    }
+
+    .pagina-proyectos .proyectos-hero
+    .btn-primary:hover span {
+        transform: translateY(4px);
+    }
+
+}
+
+
+/* Accesibilidad sobre fondo oscuro */
+
+.pagina-proyectos .proyectos-hero :focus-visible {
+    outline: 2px solid var(--color-marfil);
+
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   GALERÍA DE PROYECTOS
+   ================================================== */
+
+.pagina-proyectos .galeria {
+    padding-top: var(--espacio-6);
+
+    padding-bottom: var(--padding-seccion);
+
+    background-color: var(--color-marfil);
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   RUTA DE NAVEGACIÓN — BREADCRUMBS
+   ================================================== */
+
+.pagina-proyectos .breadcrumb {
+    margin-bottom: var(--espacio-8);
+}
+
+
+.pagina-proyectos .breadcrumb ol {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: var(--espacio-3);
+}
+
+
+.pagina-proyectos .breadcrumb li {
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--espacio-3);
+
+    font-size: var(--font-sm);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* Separador decorativo */
+
+.pagina-proyectos .breadcrumb li + li::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 1px;
+    height: 12px;
+
+    background-color: var(--color-gris);
+
+    transform: rotate(20deg);
+}
+
+
+/* Enlace hacia la página principal */
+
+.pagina-proyectos .breadcrumb a {
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 44px;
+
+    color: var(--color-cobre-oscuro);
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+}
+
+
+/* Página actual */
+
+.pagina-proyectos .breadcrumb
+[aria-current="page"] {
+    font-weight: var(--peso-semibold);
+
+    color: var(--color-grafito);
+}
+
+
+/* ==================================================
+   ENCABEZADO DE LA GALERÍA
+   ================================================== */
+
+.pagina-proyectos .galeria .section-header {
+    max-width: 800px;
+
+    margin-bottom: var(--espacio-7);
+}
+
+
+.pagina-proyectos .galeria .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: var(--espacio-3);
+}
+
+
+.pagina-proyectos .galeria .section-etiqueta::before,
+
+.pagina-proyectos .galeria .section-etiqueta::after {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre);
+}
+
+
+.pagina-proyectos .galeria .section-titulo {
+    letter-spacing: -0.02em;
+
+    color: var(--color-grafito);
+}
+
+
+.pagina-proyectos .galeria .section-titulo span {
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* ==================================================
+   FILTROS POR CATEGORÍAS
+   ================================================== */
+
+.pagina-proyectos .proyectos-filtros {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: var(--espacio-3);
+
+    margin-bottom: var(--espacio-6);
+}
+
+
+/* Diseño base de los filtros */
+
+.pagina-proyectos .filtro-btn {
+    min-height: 48px;
+
+    max-width: 100%;
+
+    padding:
+        var(--espacio-3)
+        var(--espacio-5);
+
+    background-color: transparent;
+
+    border: 1px solid var(--color-gris);
+
+    border-radius: 0;
+
+    font-family: var(--font-textos);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.5;
+
+    color: var(--color-grafito);
+
+    transition:
+        background-color var(--transicion-normal),
+        border-color var(--transicion-normal),
+        color var(--transicion-normal);
+}
+
+
+/* Filtro seleccionado */
+
+.pagina-proyectos .filtro-btn.active,
+
+.pagina-proyectos .filtro-btn[aria-pressed="true"] {
+    background-color: var(--color-grafito);
+
+    border-color: var(--color-grafito);
+
+    color: var(--color-marfil);
+
+    text-decoration: underline;
+
+    text-underline-offset: 0.2em;
+}
+
+
+/* Filtros temporalmente deshabilitados */
+
+.pagina-proyectos .filtro-btn:disabled {
+    cursor: not-allowed;
+}
+
+
+.pagina-proyectos .filtro-btn:disabled:not(.active):not([aria-pressed="true"]) {
+    background-color: var(--color-marfil);
+
+    border-color: var(--color-borde);
+
+    color: var(--color-gris);
+}
+
+
+/* Interacción con filtros habilitados */
+
+@media (hover: hover) {
+
+    .pagina-proyectos .filtro-btn:not(:disabled):hover {
+        background-color: var(--color-grafito);
+
+        border-color: var(--color-grafito);
+
+        color: var(--color-marfil);
+    }
+
+}
+
+
+/* ==================================================
+   CONTADOR DE PROYECTOS
+   ================================================== */
+
+.pagina-proyectos .proyectos-contador {
+    margin-bottom: var(--espacio-5);
+
+    padding-bottom: var(--espacio-4);
+
+    border-bottom: var(--borde-fino);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--peso-medium);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* ==================================================
+   CUADRÍCULA PRINCIPAL
+   ================================================== */
+
+.pagina-proyectos .galeria-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(
+        1.5rem,
+        3vw,
+        2.5rem
+    );
+}
+
+
+/* ==================================================
+   TARJETAS DEL PORTAFOLIO
+   ================================================== */
+
+.pagina-proyectos .galeria-grid .proyecto-card {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--color-blanco);
+
+    border: var(--borde-fino);
+
+    box-shadow: var(--sombra-suave);
+
+    transition:
+        box-shadow var(--transicion-tarjeta),
+        transform var(--transicion-tarjeta);
+}
+
+
+/* ==================================================
+   FOTOGRAFÍAS DE LOS PROYECTOS
+   ================================================== */
+
+.pagina-proyectos .galeria-grid .proyecto-imagen {
+    position: relative;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    background-color: var(--color-arena);
+}
+
+
+.pagina-proyectos .galeria-grid .proyecto-imagen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    font-size: var(--font-sm);
+
+    color: var(--color-grafito);
+
+    transition:
+        transform var(--transicion-imagen);
+}
+
+
+/* Interacción visual de las tarjetas */
+
+@media (hover: hover) {
+
+    .pagina-proyectos .galeria-grid
+    .proyecto-card:hover {
+        transform: translateY(-4px);
+
+        box-shadow: var(--sombra-media);
+    }
+
+    .pagina-proyectos .galeria-grid
+    .proyecto-card:hover .proyecto-imagen img {
+        transform: scale(1.04);
+    }
+
+}
+
+
+/* ==================================================
+   CONTENIDO DE LAS TARJETAS
+   ================================================== */
+
+.pagina-proyectos .galeria-grid .proyecto-content {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: clamp(
+        1.25rem,
+        2.5vw,
+        2rem
+    );
+}
+
+
+/* Categoría arquitectónica */
+
+.pagina-proyectos .galeria-grid .proyecto-categoria {
+    margin-bottom: var(--espacio-3);
+
+    font-family: var(--font-textos);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.6;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+    color: var(--color-cobre-oscuro);
+}
+
+
+/* Nombre del proyecto */
+
+.pagina-proyectos .galeria-grid .proyecto-nombre {
+    margin-bottom: var(--espacio-3);
+
+    font-family: var(--font-titulos);
+
+    font-size: clamp(
+        1.875rem,
+        3vw,
+        2.5rem
+    );
+
+    font-weight: var(--peso-semibold);
+
+    line-height: 1.15;
+
+    color: var(--color-grafito);
+}
+
+
+/* Descripción del proyecto */
+
+.pagina-proyectos .galeria-grid .proyecto-descripcion {
+    margin-bottom: var(--espacio-5);
+
+    font-size: var(--font-sm);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* Estado conceptual del proyecto */
+
+.pagina-proyectos .galeria-grid .proyecto-estado {
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--espacio-2);
+
+    margin-top: auto;
+
+    padding-top: var(--espacio-4);
+
+    border-top: var(--borde-fino);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--peso-medium);
+
+    line-height: 1.6;
+
+    color: var(--color-texto-secundario);
+}
+
+
+/* Indicador decorativo */
+
+.pagina-proyectos .galeria-grid .proyecto-estado::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background-color: var(--color-cobre);
+}
+
+
+/* ==================================================
+   LLAMADA A LA ACCIÓN FINAL
+   ================================================== */
+
+.pagina-proyectos .portafolio-cta {
+    padding-block: var(--padding-seccion);
+
+    background-color: var(--color-arena);
+
+    color: var(--color-grafito);
+
+    text-align: center;
+}
+
+
+.pagina-proyectos .portafolio-cta .section-etiqueta {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: var(--espacio-3);
+
+    color: var(--color-grafito);
+}
+
+
+.pagina-proyectos .portafolio-cta .section-etiqueta::before,
+
+.pagina-proyectos .portafolio-cta .section-etiqueta::after {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-cobre-oscuro);
+}
+
+
+/* Título de la llamada a la acción */
+
+.pagina-proyectos .portafolio-cta h2 {
+    max-width: 850px;
+
+    margin-inline: auto;
+
+    margin-bottom: var(--espacio-5);
+
+    font-family: var(--font-titulos);
+
+    font-size: var(--font-h2);
+
+    font-weight: var(--peso-medium);
+
+    letter-spacing: -0.02em;
+
+    color: var(--color-grafito);
+}
+
+
+/* Descripción de la llamada a la acción */
+
+.pagina-proyectos .portafolio-cta-container
+> p:not(.section-etiqueta) {
+    max-width: 640px;
+
+    margin-inline: auto;
+
+    margin-bottom: var(--espacio-6);
+
+    font-size: var(--font-base);
+
+    line-height: var(--linea-texto);
+
+    color: var(--color-grafito);
+}
+
+
+/* Botones de la llamada a la acción */
+
+.pagina-proyectos .portafolio-cta .btn {
+    max-width: 100%;
+
+    margin:
+        var(--espacio-2)
+        var(--espacio-2);
+
+    vertical-align: middle;
+}
+
+
+.pagina-proyectos .portafolio-cta .btn-primary span {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--transicion-normal);
+}
+
+
+@media (hover: hover) {
+
+    .pagina-proyectos .portafolio-cta
+    .btn-primary:hover span {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* ==================================================
+   ACCESIBILIDAD
+   ================================================== */
+
+.pagina-proyectos .galeria :focus-visible,
+
+.pagina-proyectos .portafolio-cta :focus-visible {
+    outline: 2px solid var(--color-grafito);
+
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A TABLETAS
+   ================================================== */
+
+@media (max-width: 960px) {
+
+    .pagina-proyectos .proyectos-hero {
+        min-height: 480px;
+    }
+
+    .pagina-proyectos .galeria-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: var(--espacio-5);
+    }
+
+    .pagina-proyectos .breadcrumb {
+        margin-bottom: var(--espacio-7);
+    }
+
+}
+
+
+/* ==================================================
+   ADAPTACIÓN A PANTALLAS ESTRECHAS
+   ================================================== */
+
+@media (max-width: 640px) {
+
+    .pagina-proyectos .proyectos-hero {
+        min-height: 440px;
+    }
+
+    .pagina-proyectos .galeria-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        max-width: 600px;
+
+        margin-inline: auto;
+    }
+
+    .pagina-proyectos .proyectos-filtros {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: var(--espacio-3);
+    }
+
+    .pagina-proyectos .filtro-btn {
+        width: 100%;
+
+        min-width: 0;
+
+        padding-inline: var(--espacio-2);
+    }
+
+    .pagina-proyectos .galeria-grid
+    .proyecto-content {
+        padding: var(--espacio-5);
+    }
+
+}
+
+
+/* ==================================================
+   DISEÑO ADAPTABLE A MÓVILES
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .pagina-proyectos .proyectos-hero {
+        min-height: 420px;
+
+        padding-block: var(--espacio-8);
+    }
+
+    .pagina-proyectos .proyectos-hero h1 {
+        font-size: clamp(
+            2.5rem,
+            10vw,
+            3.5rem
+        );
+    }
+
+    .pagina-proyectos .proyectos-hero-descripcion {
+        font-size: var(--font-sm);
+    }
+
+    .pagina-proyectos .proyectos-hero .btn-primary {
+        width: 100%;
+    }
+
+    .pagina-proyectos .galeria {
+        padding-top: var(--espacio-4);
+
+        padding-bottom: var(--espacio-8);
+    }
+
+    .pagina-proyectos .breadcrumb {
+        margin-bottom: var(--espacio-6);
+    }
+
+    .pagina-proyectos .galeria .section-header {
+        margin-bottom: var(--espacio-6);
+    }
+
+    .pagina-proyectos .galeria .section-titulo {
+        font-size: clamp(
+            2.25rem,
+            9vw,
+            3rem
+        );
+    }
+
+    .pagina-proyectos .galeria .section-descripcion {
+        font-size: var(--font-sm);
+    }
+
+    .pagina-proyectos .proyectos-hero .section-etiqueta,
+
+    .pagina-proyectos .galeria .section-etiqueta,
+
+    .pagina-proyectos .portafolio-cta .section-etiqueta {
+        gap: var(--espacio-2);
+
+        letter-spacing: 0.10em;
+    }
+
+    .pagina-proyectos .proyectos-hero .section-etiqueta::before,
+
+    .pagina-proyectos .proyectos-hero .section-etiqueta::after,
+
+    .pagina-proyectos .galeria .section-etiqueta::before,
+
+    .pagina-proyectos .galeria .section-etiqueta::after,
+
+    .pagina-proyectos .portafolio-cta .section-etiqueta::before,
+
+    .pagina-proyectos .portafolio-cta .section-etiqueta::after {
+        width: 16px;
+    }
+
+    .pagina-proyectos .filtro-btn {
+        font-size: var(--font-xs);
+    }
+
+    .pagina-proyectos .portafolio-cta {
+        padding-block: var(--espacio-8);
+    }
+
+    .pagina-proyectos .portafolio-cta h2 {
+        font-size: clamp(
+            2.25rem,
+            9vw,
+            3rem
+        );
+    }
+
+    .pagina-proyectos .portafolio-cta-container
+    > p:not(.section-etiqueta) {
+        font-size: var(--font-sm);
+    }
+
+    .pagina-proyectos .portafolio-cta .btn {
+        display: flex;
+
+        width: 100%;
+
+        margin:
+            var(--espacio-3)
+            0
+            0;
+    }
+
+}
+
+
+/* ==================================================
+   MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-proyectos .galeria-grid
+    .proyecto-card:hover,
+
+    .pagina-proyectos .galeria-grid
+    .proyecto-card:hover .proyecto-imagen img,
+
+    .pagina-proyectos .proyectos-hero
+    .btn-primary:hover span,
+
+    .pagina-proyectos .portafolio-cta
+    .btn-primary:hover span {
+        transform: none;
+    }
+
+}
+
+
+/* ==================================================
+   18. COMPENSACIÓN GLOBAL DEL FOCO
+   ================================================== */
+
+/* Reservar espacio para el encabezado fijo durante el desplazamiento */
+
+html {
+    scroll-padding-top:
+        var(--desplazamiento-interno, 120px);
+}
+
+/* Compensación alternativa sin JavaScript */
+
+@media (max-width: 960px) {
+
+    html:not(.js-ready) {
+        scroll-padding-top: 220px;
+    }
+
+}
+
+/* Evitar la duplicación de la compensación */
+
+main[id],
+main [id],
+.js-ready main[id],
+.js-ready main [id] {
+    scroll-margin-top: 0;
+}
